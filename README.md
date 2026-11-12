@@ -14,7 +14,9 @@
 - Δ> I also have a website https://manifesto.fravs.org/
 
 <p align="center"> 
- - Currently moving to Codeberg: https://codeberg.org/simeonnv - 
+ - Currently moving to Codeberg/my own git server -
+ <p align="center">- https://codeberg.org/simeonnv -</p>
+ <p align="center">- https://git.fravs.org/simeon -</p>
 </p>
 
 ![GitHub Contributions](https://isometric-contributions-spectrewolf8.onrender.com/api/graph?username=simeonnv&theme=neon&stats=true&credit=true)
