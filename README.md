@@ -1,25 +1,23 @@
-<h1 align="center">Hi 👋, I'm Simeon!</h1>
-<h3 align="center">A low level programmer</h3>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" width="100%" alt="A spinning ASCII icosahedron next to a fastfetch panel: AI researcher at Vanadium, NixOS, niri, zsh, kitty, Helix, LibreWolf, Rosé Pine">
+</picture>
 
-<p align="center"> 
-  <img src="https://komarev.com/ghpvc/?username=simeonnv&label=Profile%20views&color=blueviolet&style=for-the-badge" alt="simeonnv" />
-</p>
+I'm Simeon. I write Rust, and I'm an AI researcher at [Vanadium](https://vanadium.xyz/).
 
-- Α> I’m currently learning **Nix and NixOS**
+### Toy things I've built
 
-- Β> Ask me about **Rust and C**
+- **[nixOsConfig](https://github.com/simeonnv/nixOsConfig)**: every machine I run, from my laptop to my home server, in one flake.
+- **[Unit](https://github.com/AIBEST-26-Team-Aphrodite/unit)**: a school events platform. Rust services, a Vue web app and a Kotlin Android app.
+- **[Oxalate](https://github.com/simeonnv/Oxalate)**: a web search engine, with the whole data pipeline behind it.
+- **[Servo](https://github.com/simeonnv/Servo)**: an API gateway, load balancer and auth system on Cloudflare's Pingora.
+- **[bf_compiler](https://github.com/simeonnv/bf_compiler)**: compiles Brainf\*ck to x86-64 object files, no LLVM.
 
-- Γ> My Discord is **simeon_nv**
+### Find me
 
-- Δ> I also have a website https://manifesto.fravs.org/
+[Website](https://manifesto.fravs.org/) · [git.fravs.org](https://git.fravs.org/simeon) · [Codeberg](https://codeberg.org/simeonnv) · [simmeon.nv@proton.me](mailto:simmeon.nv@proton.me) · Discord `simeon_nv`
 
-<p align="center"> 
- - Currently moving to Codeberg/my own git server -
- <p align="center">- https://codeberg.org/simeonnv -</p>
- <p align="center">- https://git.fravs.org/simeon -</p>
-</p>
-
-![GitHub Contributions](https://isometric-contributions-spectrewolf8.onrender.com/api/graph?username=simeonnv&theme=neon&stats=true&credit=true)
-
-<img src="https://github-readme-stats-sand-one-63.vercel.app/api/top-langs?username=simeonnv&hide=brainfuck&locale=en&hide_title=false&layout=compact&card_width=400&langs_count=10&theme=github_dark&hide_border=false&order=2" height="400" alt="languages graph"  />
-
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg">
+  <img src="assets/contributions-light.svg" width="100%" alt="My GitHub contributions over the last year">
+</picture>
