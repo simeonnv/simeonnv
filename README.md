@@ -15,7 +15,7 @@ I'm Simeon. I write Rust, and I'm an AI researcher at [Vanadium](https://vanadiu
 
 ### Find me
 
-[Website](https://manifesto.fravs.org/) · [git.fravs.org](https://git.fravs.org/simeon) · [Codeberg](https://codeberg.org/simeonnv) · [simmeon.nv@proton.me](mailto:simmeon.nv@proton.me) · Discord `simeon_nv`
+[Website](https://manifesto.fravs.org/) · [GitHub](https://github.com/simeonnv) · [git.fravs.org](https://git.fravs.org/simeon) · [Codeberg](https://codeberg.org/simeonnv) · [simmeon.nv@proton.me](mailto:simmeon.nv@proton.me) · Discord `simeon_nv`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg">
