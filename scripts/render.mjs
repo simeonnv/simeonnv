@@ -72,9 +72,9 @@ const ART_SIZE = 12;
 const CELL_W = ART_SIZE * ADVANCE;
 const CELL_H = 11;
 const ART_W = Math.ceil(COLS * CELL_W);
-const ART_H = ROWS * CELL_H;
 const RADIUS = Math.hypot(1, PHI);
 const RAMP = ".:-=+*#%@";
+const BOUNDS = { left: COLS, right: 0, top: ROWS, bottom: 0 };
 
 function frame(index) {
   const spin = ((index / FRAMES) * 2 * Math.PI) / 5;
@@ -90,6 +90,10 @@ function frame(index) {
     const row = Math.round(ROWS / 2 - (y * 140) / CELL_H - 0.5);
     if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return;
     depth[row * COLS + col] = Math.max(depth[row * COLS + col], z);
+    BOUNDS.left = Math.min(BOUNDS.left, col);
+    BOUNDS.right = Math.max(BOUNDS.right, col + 1);
+    BOUNDS.top = Math.min(BOUNDS.top, row);
+    BOUNDS.bottom = Math.max(BOUNDS.bottom, row + 1);
   };
   for (const [a, b] of EDGES) {
     for (let s = 0; s <= 120; s++) {
@@ -117,10 +121,11 @@ const ART = Array.from({ length: FRAMES }, (_, i) => frame(i)).join("");
 function banner(theme) {
   const size = 18;
   const line = 23;
-  const left = 440;
+  const longest = Math.max(...INFO.map(([, value]) => value.length));
   const height = 356;
   const top = 34;
   const char = size * ADVANCE;
+  const left = round(WIDTH - (11 + longest) * char);
   const heading = `simeon@nixos`;
   const rows = INFO.map(
     ([key, value], i) =>
@@ -128,8 +133,14 @@ function banner(theme) {
       `<text x="${round(left + 11 * char)}" y="${top + (i + 2) * line}" class="v">${escape(value)}</text>`,
   ).join("");
   const swatchY = top + (INFO.length + 2) * line - 5;
+  const artX = BOUNDS.left * CELL_W;
+  const artY = BOUNDS.top * CELL_H;
+  const artW = (BOUNDS.right - BOUNDS.left) * CELL_W;
+  const artH = (BOUNDS.bottom - BOUNDS.top) * CELL_H;
+  const artTop = top - 14;
+  const artHeight = swatchY + 15 - artTop;
   const swatches = theme.swatches
-    .map((fill, i) => `<rect x="${left + i * 30}" y="${swatchY}" width="30" height="15" fill="${fill}"/>`)
+    .map((fill, i) => `<rect x="${round(left + i * 30)}" y="${swatchY}" width="30" height="15" fill="${fill}"/>`)
     .join("");
   const css =
     `.k,.h{fill:${theme.iris}}.v{fill:${theme.text}}.r{fill:${theme.muted}}.k,.h,.v,.r{font-size:${size}px}` +
@@ -138,7 +149,7 @@ function banner(theme) {
     `.c{fill:${theme.iris};animation:c 1.2s step-end infinite}@keyframes c{50%{opacity:0}}` +
     `@media(prefers-reduced-motion:reduce){.s,.c{animation:none}}`;
   const body =
-    `<svg x="30" y="${(height - ART_H) / 2}" width="${ART_W}" height="${ART_H}" overflow="hidden"><g class="s">${ART}</g></svg>` +
+    `<svg x="0" y="${artTop}" width="${round((artW * artHeight) / artH)}" height="${artHeight}" viewBox="${[artX, artY, artW, artH].map(round).join(" ")}" overflow="hidden"><g class="s">${ART}</g></svg>` +
     `<text x="${left}" y="${top}" class="h">${heading}</text>` +
     `<rect class="c" x="${round(left + (heading.length + 0.5) * char)}" y="${top - 14}" width="${round(char)}" height="18"/>` +
     `<text x="${left}" y="${top + line}" class="r">${"─".repeat(heading.length)}</text>${rows}${swatches}`;
@@ -164,15 +175,15 @@ const LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "
 const GLYPHS = ["·", "+", "*", "#", "@"];
 
 function contributions(theme, calendar) {
-  const step = 15.5;
-  const left = 30;
-  const top = 62;
-  const height = 194;
+  const half = (17 * ADVANCE) / 2;
+  const step = (WIDTH - 2 * half) / (calendar.weeks.length - 1);
+  const top = 58;
+  const height = 172;
   const title = `${calendar.totalContributions} contributions in the last year`;
   const days = calendar.weeks.map((week, w) => {
     const cells = week.contributionDays.map((day) => {
       const level = LEVELS.indexOf(day.contributionLevel);
-      return `<text class="l${level}" x="${round(left + (w + 0.5) * step)}" y="${top + day.weekday * 16}">${GLYPHS[level]}</text>`;
+      return `<text class="l${level}" x="${round(half + w * step)}" y="${top + day.weekday * 17}">${GLYPHS[level]}</text>`;
     });
     return `<g class="w" style="animation-delay:${round(w * 0.025)}s">${cells.join("")}</g>`;
   }).join("");
@@ -183,8 +194,8 @@ function contributions(theme, calendar) {
     `.w{animation:w .4s ease-out backwards}@keyframes w{from{opacity:0}}` +
     `@media(prefers-reduced-motion:reduce){.w{animation:none}}`;
   const body =
-    `<text class="t" x="${left}" y="26">${title}</text>${days}` +
-    `<text class="m" x="${WIDTH - left}" y="${height - 8}" text-anchor="end" xml:space="preserve">less ${legend} more</text>`;
+    `<text class="t" x="0" y="20">${title}</text>${days}` +
+    `<text class="m" x="${WIDTH}" y="20" text-anchor="end" xml:space="preserve">less ${legend} more</text>`;
   return svg(height, title, css, body);
 }
 
