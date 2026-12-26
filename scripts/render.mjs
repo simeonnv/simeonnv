@@ -45,8 +45,8 @@ const WIDTH = 880;
 const round = (n) => Math.round(n * 100) / 100;
 const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-const svg = (height, title, css, body) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${height}" width="${WIDTH}" height="${height}" role="img" aria-label="${escape(title)}">` +
+const svg = (width, height, title, css, body) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${WIDTH}" height="${round((height * WIDTH) / width)}" role="img" aria-label="${escape(title)}">` +
   `<style>@font-face{font-family:t;src:url(data:font/woff2;base64,${FONT}) format("woff2")}` +
   `text{font-family:t,ui-monospace,monospace;white-space:pre}${css}</style>${body}</svg>\n`;
 
@@ -125,13 +125,7 @@ function banner(theme) {
   const height = 356;
   const top = 34;
   const char = size * ADVANCE;
-  const left = round(WIDTH - (11 + longest) * char);
   const heading = `simeon@nixos`;
-  const rows = INFO.map(
-    ([key, value], i) =>
-      `<text x="${left}" y="${top + (i + 2) * line}" class="k">${escape(key)}</text>` +
-      `<text x="${round(left + 11 * char)}" y="${top + (i + 2) * line}" class="v">${escape(value)}</text>`,
-  ).join("");
   const swatchY = top + (INFO.length + 2) * line - 5;
   const artX = BOUNDS.left * CELL_W;
   const artY = BOUNDS.top * CELL_H;
@@ -139,6 +133,14 @@ function banner(theme) {
   const artH = (BOUNDS.bottom - BOUNDS.top) * CELL_H;
   const artTop = top - 14;
   const artHeight = swatchY + 15 - artTop;
+  const artWidth = round((artW * artHeight) / artH);
+  const left = artWidth + 44;
+  const width = round(left + (11 + longest) * char);
+  const rows = INFO.map(
+    ([key, value], i) =>
+      `<text x="${left}" y="${top + (i + 2) * line}" class="k">${escape(key)}</text>` +
+      `<text x="${round(left + 11 * char)}" y="${top + (i + 2) * line}" class="v">${escape(value)}</text>`,
+  ).join("");
   const swatches = theme.swatches
     .map((fill, i) => `<rect x="${round(left + i * 30)}" y="${swatchY}" width="30" height="15" fill="${fill}"/>`)
     .join("");
@@ -149,12 +151,12 @@ function banner(theme) {
     `.c{fill:${theme.iris};animation:c 1.2s step-end infinite}@keyframes c{50%{opacity:0}}` +
     `@media(prefers-reduced-motion:reduce){.s,.c{animation:none}}`;
   const body =
-    `<svg x="0" y="${artTop}" width="${round((artW * artHeight) / artH)}" height="${artHeight}" viewBox="${[artX, artY, artW, artH].map(round).join(" ")}" overflow="hidden"><g class="s">${ART}</g></svg>` +
+    `<svg x="0" y="${artTop}" width="${artWidth}" height="${artHeight}" viewBox="${[artX, artY, artW, artH].map(round).join(" ")}" overflow="hidden"><g class="s">${ART}</g></svg>` +
     `<text x="${left}" y="${top}" class="h">${heading}</text>` +
     `<rect class="c" x="${round(left + (heading.length + 0.5) * char)}" y="${top - 14}" width="${round(char)}" height="18"/>` +
     `<text x="${left}" y="${top + line}" class="r">${"─".repeat(heading.length)}</text>${rows}${swatches}`;
   const title = `${heading}. ${INFO.map(([key, value]) => `${key}: ${value}`).join(". ")}`;
-  return svg(height, title, css, body);
+  return svg(width, height, title, css, body);
 }
 
 async function fetchCalendar() {
@@ -196,7 +198,7 @@ function contributions(theme, calendar) {
   const body =
     `<text class="t" x="0" y="20">${title}</text>${days}` +
     `<text class="m" x="${WIDTH}" y="20" text-anchor="end" xml:space="preserve">less ${legend} more</text>`;
-  return svg(height, title, css, body);
+  return svg(WIDTH, height, title, css, body);
 }
 
 const calendar = await fetchCalendar();
