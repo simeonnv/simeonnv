@@ -148,12 +148,10 @@ function banner(theme) {
     `.k,.h{fill:${theme.iris}}.v{fill:${theme.text}}.r{fill:${theme.muted}}.k,.h,.v,.r{font-size:${size}px}` +
     `.f,.b{font-size:${ART_SIZE}px}.f{fill:${theme.iris}}.b{fill:${theme.muted}}` +
     `.s{animation:s ${SECONDS}s steps(${FRAMES}) infinite}@keyframes s{to{transform:translateX(-${FRAMES * ART_W}px)}}` +
-    `.c{fill:${theme.iris};animation:c 1.2s step-end infinite}@keyframes c{50%{opacity:0}}` +
-    `@media(prefers-reduced-motion:reduce){.s,.c{animation:none}}`;
+    `@media(prefers-reduced-motion:reduce){.s{animation:none}}`;
   const body =
     `<svg x="0" y="${artTop}" width="${artWidth}" height="${artHeight}" viewBox="${[artX, artY, artW, artH].map(round).join(" ")}" overflow="hidden"><g class="s">${ART}</g></svg>` +
     `<text x="${left}" y="${top}" class="h">${heading}</text>` +
-    `<rect class="c" x="${round(left + (heading.length + 0.5) * char)}" y="${top - 14}" width="${round(char)}" height="18"/>` +
     `<text x="${left}" y="${top + line}" class="r">${"─".repeat(heading.length)}</text>${rows}${swatches}`;
   const title = `${heading}. ${INFO.map(([key, value]) => `${key}: ${value}`).join(". ")}`;
   return svg(width, height, title, css, body);
